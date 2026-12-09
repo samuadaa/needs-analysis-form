@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Needs Analysis - IT Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BOUTON DE LANGUE -->
+    <div class="lang-switch">
+        <button type="button" onclick="changeLanguage('en')">🇬🇧 English</button>
+        <button type="button" onclick="changeLanguage('fr')">🇫🇷 Français</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 data-en="English Language Needs Analysis" data-fr="Analyse des Besoins en Anglais">English Language Needs Analysis</h1>
+            <p data-en="This survey is part of an academic research project at FLASH Adjarra - UAC. It aims to evaluate the gap between academic English training and the workplace requirements in Cotonou's IT sector. Your answers are anonymous and will be used for academic purposes only." 
+               data-fr="Cette enquête fait partie d’un projet de recherche académique chez FLASH Adjarra - UAC. Il vise à évaluer l’écart entre la formation académique en anglais et les exigences en milieu de travail dans le secteur informatique de Cotonou. Vos réponses sont anonymes et seront utilisées uniquement à des fins académiques.">
+               This survey is part of an academic research project...
+            </p>
+        </header>
+
+        <!-- Le formulaire commence ici -->
+        <form action="https://api.web3forms.com/submit" method="POST">
+            <!-- REMPLACEZ PAR VOTRE VRAIE CLÉ WEB3FORMS -->
+            <input type="hidden" name="access_key" value="VOTRE_CLE_ICI">
+            <input type="hidden" name="subject" value="Nouvelle réponse - Mémoire Anglais IT">
+
+            <!-- SECTION 1 : PROFIL -->
+            <fieldset>
+                <legend data-en="1. Profile" data-fr="1. Profil">1. Profile</legend>
+                
+                <label data-en="Are you a:" data-fr="Êtes-vous un :">Are you a:</label>
+                <select name="status" required>
+                    <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
+                    <option value="Professional" data-en="IT Professional" data-fr="Professionnel IT">IT Professional</option>
+                    <option value="Student" data-en="Computer Science Student" data-fr="Étudiant en Informatique">Computer Science Student</option>
+                </select>
+
+                <label data-en="What is your current or target job title?" data-fr="Quel est votre poste actuel ou visé ?">What is your current or target job title?</label>
+                <input type="text" name="job_title" data-en="Ex: Developer, Network Admin..." data-fr="Ex: Développeur, Admin Réseau..." placeholder="Ex: Developer, Network Admin..." required>
+
+                <label data-en="How many years of experience (or study) do you have in IT?" data-fr="Combien d'années d'expérience (ou d'études) avez-vous en IT ?">How many years of experience (or study) do you have in IT?</label>
+                <select name="experience" required>
+                    <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
+                    <option value="0-1 year" data-en="0-1 year" data-fr="0-1 an">0-1 year</option>
+                    <option value="1-3 years" data-en="1-3 years" data-fr="1-3 ans">1-3 years</option>
+                    <option value="3-5 years" data-en="3-5 years" data-fr="3-5 ans">3-5 years</option>
+                    <option value="+5 years" data-en="More than 5 years" data-fr="Plus de 5 ans">+5 years</option>
+                </select>
+            </fieldset>
+
+            <!-- SECTION 2 : AUTO-ÉVALUATION -->
+            <fieldset>
+                <legend data-en="2. Self-Assessment" data-fr="2. Auto-évaluation">2. Self-Assessment</legend>
+                
+                <label data-en="How do you evaluate your overall English level?" data-fr="Comment évaluez-vous votre niveau global en anglais ?">How do you evaluate your overall English level?</label>
+                <select name="english_level" required>
+                    <option value="A2 (Basic)" data-en="A2 (Basic)" data-fr="A2 (Basique)">A2 (Basic)</option>
+                    <option value="B1 (Intermediate)" data-en="B1 (Intermediate)" data-fr="B1 (Intermédiaire)">B1 (Intermediate)</option>
+                    <option value="B2 (Upper-Intermediate)" data-en="B2 (Upper-Intermediate)" data-fr="B2 (Intermédiaire avancé)">B2 (Upper-Intermediate)</option>
+                    <option value="C1 (Advanced)" data-en="C1 (Advanced)" data-fr="C1 (Avancé)">C1 (Advanced)</option>
+                </select>
+
+                <label data-en="Which English skill is the MOST difficult for you? (Choose one)" data-fr="Quelle compétence en anglais est la PLUS difficile pour vous ? (Choisissez-en une)">Which English skill is the MOST difficult for you?</label>
+                <label><input type="radio" name="hardest_skill" value="Reading (documentation)" required data-en="Reading technical documentation" data-fr="Lire de la documentation technique"> Reading technical documentation</label>
+                <label><input type="radio" name="hardest_skill" value="Writing (emails)" data-en="Writing professional emails" data-fr="Rédiger des e-mails professionnels"> Writing professional emails</label>
+                <label><input type="radio" name="hardest_skill" value="Listening (meetings)" data-en="Listening (meetings/videos)" data-fr="Écouter (réunions/vidéos)"> Listening (meetings/videos)</label>
+                <label><input type="radio" name="hardest_skill" value="Speaking (presentations)" data-en="Speaking (presentations/clients)" data-fr="Parler (présentations/clients)"> Speaking (presentations/clients)</label>
+            </fieldset>
+
+            <!-- SECTION 3 : CONTEXTE D'UTILISATION -->
+            <fieldset>
+                <legend data-en="3. Context and Frequency" data-fr="3. Contexte et Fréquence">3. Context and Frequency</legend>
+                
+                <label data-en="How often do you use English in your work/studies?" data-fr="À quelle fréquence utilisez-vous l'anglais dans votre travail/études ?">How often do you use English?</label>
+                <select name="frequency" required>
+                    <option value="Every day" data-en="Every day" data-fr="Tous les jours">Every day</option>
+                    <option value="Several times a week" data-en="Several times a week" data-fr="Plusieurs fois par semaine">Several times a week</option>
+                    <option value="Rarely" data-en="Rarely" data-fr="Rarement">Rarely</option>
+                    <option value="Never" data-en="Never" data-fr="Jamais">Never</option>
+                </select>
+
+                <label data-en="In which context do you use English the most?" data-fr="Dans quel contexte utilisez-vous le plus l'anglais ?">In which context do you use English the most?</label>
+                <label><input type="checkbox" name="context[]" value="Reading documentation" data-en="Reading technical documentation (StackOverflow, docs...)" data-fr="Lire de la documentation technique (StackOverflow, docs...)"> Reading technical documentation</label>
+                <label><input type="checkbox" name="context[]" value="Writing emails" data-en="Writing emails" data-fr="Rédiger des e-mails"> Writing emails</label>
+                <label><input type="checkbox" name="context[]" value="Meetings" data-en="Meetings and video calls" data-fr="Réunions et appels vidéo"> Meetings and video calls</label>
+                <label><input type="checkbox" name="context[]" value="Training" data-en="Online training / Videos" data-fr="Formations en ligne / Vidéos"> Online training / Videos</label>
+
+                <label data-en="Do you use translation tools (Google Translate, ChatGPT, DeepL)?" data-fr="Utilisez-vous des outils de traduction (Google Translate, ChatGPT, DeepL) ?">Do you use translation tools?</label>
+                <select name="tools" required>
+                    <option value="Yes, often" data-en="Yes, often" data-fr="Oui, souvent">Yes, often</option>
+                    <option value="Sometimes" data-en="Sometimes" data-fr="Parfois">Sometimes</option>
+                    <option value="No, never" data-en="No, never" data-fr="Non, jamais">No, never</option>
+                </select>
+            </fieldset>
+
+            <!-- NOUVELLE SECTION 4 : SOURCE D'APPRENTISSAGE -->
+            <fieldset>
+                <legend data-en="4. Learning Sources" data-fr="4. Sources d'Apprentissage">4. Learning Sources</legend>
+                
+                <label data-en="Where did you learn the most IT-specific English vocabulary?" data-fr="Où avez-vous appris le plus de vocabulaire anglais spécifique à l'IT ?">Where did you learn the most IT-specific English vocabulary?</label>
+                <select name="learning_source" required>
+                    <option value="University courses" data-en="University courses" data-fr="Cours à l'université">University courses</option>
+                    <option value="Internet / YouTube / Forums" data-en="Internet (YouTube, StackOverflow, etc.)" data-fr="Internet (YouTube, StackOverflow, etc.)">Internet / YouTube / Forums</option>
+                    <option value="AI (ChatGPT, etc.)" data-en="AI tools (ChatGPT, etc.)" data-fr="Outils d'IA (ChatGPT, etc.)">AI (ChatGPT, etc.)</option>
+                    <option value="Internships / Work" data-en="Internships / Professional experience" data-fr="Stages / Expérience professionnelle">Internships / Work</option>
+                    <option value="Self-study" data-en="Self-study" data-fr="Auto-apprentissage">Self-study</option>
+                </select>
+            </fieldset>
+
+            <!-- NOUVELLE SECTION 5 : LE GAP -->
+            <fieldset>
+                <legend data-en="5. The Gap (Academic vs Workplace)" data-fr="5. Le Décalage (Université vs Travail)">5. The Gap</legend>
+
+                <label data-en="Do you think the English grammar and vocabulary taught at university match the English used in the IT sector?" data-fr="Selon vous, la grammaire et le vocabulaire anglais appris à l'université correspondent-ils à l'anglais utilisé dans le secteur IT ?">Do you think university English matches IT sector English?</label>
+                <select name="register_match" required>
+                    <option value="Yes, exactly" data-en="Yes, exactly" data-fr="Oui, exactement">Yes, exactly</option>
+                    <option value="Partially" data-en="Partially (There is a gap)" data-fr="Partiellement (Il y a un décalage)">Partially</option>
+                    <option value="No, not at all" data-en="No, not at all" data-fr="Non, pas du tout">No, not at all</option>
+                </select>
+
+                <label data-en="Do you think university English courses prepare students for the IT workplace?" data-fr="Pensez-vous que les cours d'anglais à l'université préparent les étudiants au monde du travail IT ?">Do you think university English courses prepare students for the IT workplace?</label>
+                <select name="gap_opinion" required>
+                    <option value="Yes, totally" data-en="Yes, totally" data-fr="Oui, totalement">Yes, totally</option>
+                    <option value="Somewhat" data-en="Somewhat (There is a gap)" data-fr="Moyennement (Il y a un décalage)">Somewhat (There is a gap)</option>
+                    <option value="No, not at all" data-en="No, not at all" data-fr="Non, pas du tout">No, not at all</option>
+                </select>
+
+                <label data-en="What is missing the most in the university program? (You can check multiple)" data-fr="Qu'est-ce qui manque le plus dans le programme universitaire ? (Plusieurs choix possibles)">What is missing the most in the university program?</label>
+                <label><input type="checkbox" name="missing[]" value="IT specific vocabulary" data-en="IT specific vocabulary" data-fr="Le vocabulaire spécifique à l'IT"> IT specific vocabulary</label>
+                <label><input type="checkbox" name="missing[]" value="Speaking practice" data-en="Speaking and oral practice" data-fr="La pratique de l'oral"> Speaking and oral practice</label>
+                <label><input type="checkbox" name="missing[]" value="Professional emails" data-en="Writing professional emails" data-fr="La rédaction d'e-mails professionnels"> Writing professional emails</label>
+                <label><input type="checkbox" name="missing[]" value="Interview prep" data-en="Job interview preparation" data-fr="La préparation aux entretiens d'embauche"> Job interview preparation</label>
+            </fieldset>
+
+            <!-- NOUVELLE SECTION 6 : DIMENSION INTERNATIONALE & VERBATIM -->
+            <fieldset>
+                <legend data-en="6. International Dimension & Experience" data-fr="6. Dimension Internationale & Expérience">6. International Dimension & Experience</legend>
+                
+                <label data-en="Do you interact (or plan to interact) with international clients/partners in English?" data-fr="Interagissez-vous (ou prévoyez-vous d'interagir) avec des clients/partenaires internationaux en anglais ?">Do you interact with international clients?</label>
+                <select name="international" required>
+                    <option value="Yes, frequently" data-en="Yes, frequently" data-fr="Oui, fréquemment">Yes, frequently</option>
+                    <option value="Sometimes" data-en="Sometimes" data-fr="Parfois">Sometimes</option>
+                    <option value="No, only local" data-en="No, only local work" data-fr="Non, uniquement en local">No, only local work</option>
+                </select>
+
+                <!-- QUESTION CHOC POUR LES PROFESSIONNELS -->
+                <label data-en="Can you describe a specific situation where your level of English was an obstacle at work? (e.g., a failed Zoom meeting, a misunderstood email, a client issue...)" data-fr="Pouvez-vous décrire une situation précise où votre niveau d'anglais a été un obstacle au travail (ex: une réunion Zoom ratée, un mail mal interprété, un problème client...) ?">Can you describe a specific situation where your English was an obstacle at work?</label>
+                <textarea name="choc_experience_pro" rows="3" data-en="Your answer here (if you are a student, leave blank)..." data-fr="Votre réponse ici (si vous êtes étudiant, laissez vide)..." placeholder="Your answer here (if you are a student, leave blank)..."></textarea>
+
+                <!-- QUESTION CHOC POUR LES ÉTUDIANTS -->
+                <label data-en="What is your biggest fear regarding the use of English in your first IT job?" data-fr="Quelle est votre plus grande peur concernant l'utilisation de l'anglais lors de votre premier emploi en IT ?">What is your biggest fear regarding English in your first IT job?</label>
+                <textarea name="choc_fear_student" rows="3" data-en="Your answer here (if you are a professional, leave blank)..." data-fr="Votre réponse ici (si vous êtes un professionnel, laissez vide)..." placeholder="Your answer here (if you are a professional, leave blank)..."></textarea>
+
+                <label data-en="Have you ever missed a professional opportunity (client, job, promotion) due to English language barriers?" data-fr="Avez-vous déjà manqué une opportunité professionnelle (client, emploi, promotion) à cause d'une barrière linguistique en anglais ?">Have you ever missed a professional opportunity due to English?</label>
+                <select name="missed_opportunity" required>
+                    <option value="Yes" data-en="Yes" data-fr="Oui">Yes</option>
+                    <option value="No" data-en="No" data-fr="Non">No</option>
+                    <option value="Not applicable (Student)" data-en="Not applicable (I am a student)" data-fr="Non applicable (Je suis étudiant)">Not applicable</option>
+                </select>
+            </fieldset>
+
+            <button type="submit" data-en="Submit My Answers" data-fr="Soumettre mes réponses">Submit My Answers</button>
+        </form>
+        
+        <footer>
+            <p>&copy; 2026 Samuel Pedros Marcos - FLASH Adjarra (UAC)</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
