@@ -245,3 +245,63 @@ button:disabled {
     outline: 2px solid var(--secondary-color);
     outline-offset: 2px;
 }
+
+
+/* --- RESPONSIVE : grille de difficulté --- */
+/* Un fieldset ne rétrécit pas sous la largeur de son contenu par défaut */
+fieldset {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .table-scroll {
+        overflow-x: visible;
+    }
+
+    table.grid {
+        min-width: 0;
+    }
+
+    table.grid thead {
+        display: none;
+    }
+
+    table.grid,
+    table.grid tbody,
+    table.grid tr {
+        display: block;
+    }
+
+    table.grid tr {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Chaque compétence devient un bloc : libellé en haut, 5 choix en dessous */
+    table.grid td {
+        display: inline-block;
+        width: 19%;
+        padding: 0;
+        border: none;
+        text-align: center;
+    }
+
+    table.grid td:first-child {
+        display: block;
+        width: 100%;
+        padding-bottom: 8px;
+    }
+
+    table.grid td[data-n]::before {
+        content: attr(data-n);
+        display: block;
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    table.grid input[type="radio"] {
+        width: 22px;
+        height: 22px;
+    }
+}
