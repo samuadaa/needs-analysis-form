@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Needs Analysis - IT Survey</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="images/webp" src="uac-logo.webp">
 </head>
 <body>
 
@@ -17,11 +16,11 @@
 
     <div class="container">
         <header>
-            <img src="uac-logo.webp" alt="Université d’Abomey-Calavi" class="logo">
+            <img src="assets/uac-logo.webp" alt="Université d’Abomey-Calavi" class="logo">
             <h1 data-en="English Language Needs Analysis" data-fr="Analyse des Besoins en Anglais">English Language Needs Analysis</h1>
-            <p data-en="This survey is part of an academic research project at FLASH Adjarra - UAC. It aims to evaluate the gap between academic English training and the workplace requirements in Cotonou’s IT sector. It takes about 5 to 7 minutes. Your answers are anonymous and will be used for academic purposes only."
-               data-fr="Cette enquête fait partie d’un projet de recherche académique à la FLASH Adjarra - UAC. Elle vise à évaluer l’écart entre la formation académique en anglais et les exigences du milieu de travail dans le secteur informatique de Cotonou. Elle dure environ 5 à 7 minutes. Vos réponses sont anonymes et seront utilisées uniquement à des fins académiques.">
-               This survey is part of an academic research project at FLASH Adjarra - UAC. It aims to evaluate the gap between academic English training and the workplace requirements in Cotonou’s IT sector. It takes about 5 to 7 minutes. Your answers are anonymous and will be used for academic purposes only.
+            <p data-en="This survey is part of an academic research project at FLASH Adjarra - UAC. It aims to evaluate the gap between academic English training and the workplace requirements in Cotonou’s IT sector. It takes about 5 to 7 minutes, a little longer if you answer the optional questions. Your answers are anonymous and will be used for academic purposes only."
+               data-fr="Cette enquête fait partie d’un projet de recherche académique à la FLASH Adjarra - UAC. Elle vise à évaluer l’écart entre la formation académique en anglais et les exigences du milieu de travail dans le secteur informatique de Cotonou. Elle dure environ 5 à 7 minutes, un peu plus si vous répondez aux questions facultatives. Vos réponses sont anonymes et seront utilisées uniquement à des fins académiques.">
+               This survey is part of an academic research project at FLASH Adjarra - UAC. It aims to evaluate the gap between academic English training and the workplace requirements in Cotonou’s IT sector. It takes about 5 to 7 minutes, a little longer if you answer the optional questions. Your answers are anonymous and will be used for academic purposes only.
             </p>
         </header>
 
@@ -51,17 +50,49 @@
                     <input type="text" name="other_status_details" id="other-status-input" data-en="Ex: Freelance, Network Tech..." data-fr="Ex: Freelance, Technicien Réseau..." placeholder="Ex: Freelance, Network Tech...">
                 </div>
 
-                <label for="job-title" data-en="What is your current or target job title?" data-fr="Quel est votre poste actuel ou visé ?">What is your current or target job title?</label>
-                <input type="text" name="job_title" id="job-title" data-en="Ex: Developer, Network Admin..." data-fr="Ex: Développeur, Admin Réseau..." placeholder="Ex: Developer, Network Admin..." required>
+                <!-- Champs réservés aux professionnels (voir script.js) -->
+                <div data-show-for="pro" style="display: none;">
+                    <label for="job-title" data-en="What is your current job title?" data-fr="Quel est votre poste actuel ?">What is your current job title?</label>
+                    <input type="text" name="job_title" id="job-title" data-en="Ex: Developer, Network Admin..." data-fr="Ex: Développeur, Admin Réseau..." placeholder="Ex: Developer, Network Admin..." required>
 
-                <label for="experience" data-en="How many years of experience (or study) do you have in IT?" data-fr="Combien d’années d’expérience (ou d’études) avez-vous en IT ?">How many years of experience (or study) do you have in IT?</label>
-                <select name="experience" id="experience" required>
-                    <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
-                    <option value="0-1 year" data-en="0-1 year" data-fr="0-1 an">0-1 year</option>
-                    <option value="1-3 years" data-en="1-3 years" data-fr="1-3 ans">1-3 years</option>
-                    <option value="3-5 years" data-en="3-5 years" data-fr="3-5 ans">3-5 years</option>
-                    <option value="+5 years" data-en="More than 5 years" data-fr="Plus de 5 ans">More than 5 years</option>
-                </select>
+                    <label for="experience" data-en="How many years of experience do you have in IT?" data-fr="Combien d’années d’expérience avez-vous en IT ?">How many years of experience do you have in IT?</label>
+                    <select name="experience" id="experience" required>
+                        <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
+                        <option value="0-1 year" data-en="0-1 year" data-fr="0-1 an">0-1 year</option>
+                        <option value="1-3 years" data-en="1-3 years" data-fr="1-3 ans">1-3 years</option>
+                        <option value="3-5 years" data-en="3-5 years" data-fr="3-5 ans">3-5 years</option>
+                        <option value="+5 years" data-en="More than 5 years" data-fr="Plus de 5 ans">More than 5 years</option>
+                    </select>
+                </div>
+
+                <!-- Champs réservés aux étudiants (voir script.js) -->
+                <div data-show-for="student" style="display: none;">
+                    <label for="institution" data-en="Which institution do you study in?" data-fr="Dans quel établissement étudiez-vous ?">Which institution do you study in?</label>
+                    <select name="institution" id="institution" required>
+                        <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
+                        <option value="UATM GASA-Formation" data-en="UATM GASA-Formation" data-fr="UATM GASA-Formation">UATM GASA-Formation</option>
+                        <option value="UAC" data-en="UAC (Université d’Abomey-Calavi)" data-fr="UAC (Université d’Abomey-Calavi)">UAC (Université d’Abomey-Calavi)</option>
+                        <option value="IFRI" data-en="IFRI" data-fr="IFRI">IFRI</option>
+                        <option value="Other" data-en="Other (Please specify)" data-fr="Autre (Veuillez préciser)">Other (Please specify)</option>
+                    </select>
+
+                    <div id="other-institution-container" style="display: none;">
+                        <label for="other-institution-input" data-en="Please specify your institution:" data-fr="Veuillez préciser votre établissement :">Please specify your institution:</label>
+                        <input type="text" name="other_institution_details" id="other-institution-input">
+                    </div>
+
+                    <label for="study-year" data-en="Which year are you in?" data-fr="Dans quelle année êtes-vous ?">Which year are you in?</label>
+                    <select name="study_year" id="study-year" required>
+                        <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
+                        <option value="Licence 1" data-en="Bachelor year 1 (L1)" data-fr="Licence 1 (L1)">Bachelor year 1 (L1)</option>
+                        <option value="Licence 2" data-en="Bachelor year 2 (L2)" data-fr="Licence 2 (L2)">Bachelor year 2 (L2)</option>
+                        <option value="Licence 3" data-en="Bachelor year 3 (L3)" data-fr="Licence 3 (L3)">Bachelor year 3 (L3)</option>
+                        <option value="Master" data-en="Master’s degree" data-fr="Master">Master’s degree</option>
+                    </select>
+
+                    <label for="target-job" data-en="What job do you want to do after your studies? (optional)" data-fr="Quel métier souhaitez-vous exercer après vos études ? (facultatif)">What job do you want to do after your studies? (optional)</label>
+                    <input type="text" name="target_job" id="target-job" data-en="Ex: Developer, Network Admin..." data-fr="Ex: Développeur, Admin Réseau..." placeholder="Ex: Developer, Network Admin...">
+                </div>
 
                 <label for="uni-english" data-en="Did you (or do you) take English courses during your university studies?" data-fr="Avez-vous suivi (ou suivez-vous) des cours d’anglais pendant vos études universitaires ?">Did you (or do you) take English courses during your university studies?</label>
                 <select name="uni_english" id="uni-english" required>
@@ -247,6 +278,37 @@
                 </div>
             </fieldset>
 
+            <!-- SECTION 7 : EN VOS MOTS (facultatif) - remplace l'entretien écrit séparé -->
+            <fieldset>
+                <legend data-en="7. In Your Own Words (Optional)" data-fr="7. Avec vos propres mots (facultatif)">7. In Your Own Words (Optional)</legend>
+                <p class="note" data-en="These questions are optional. A few lines and a real example are enough." data-fr="Ces questions sont facultatives. Quelques lignes et un exemple réel suffisent.">These questions are optional. A few lines and a real example are enough.</p>
+
+                <!-- Questions réservées aux professionnels (voir script.js) -->
+                <div data-show-for="pro" style="display: none;">
+                    <label for="open-last-use" data-en="Tell us about the last time you had to use English at work. What was the situation?" data-fr="Racontez la dernière fois où vous avez dû utiliser l’anglais au travail. Quelle était la situation ?">Tell us about the last time you had to use English at work. What was the situation?</label>
+                    <p class="note" data-en="Who was involved? Was it written or spoken?" data-fr="Qui était impliqué ? Écrit ou oral ?">Who was involved? Was it written or spoken?</p>
+                    <textarea name="open_last_use_english" id="open-last-use" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+                    <label for="open-uni" data-en="What do you remember about the English courses you had at university?" data-fr="Que retenez-vous des cours d’anglais que vous avez eus à l’université ?">What do you remember about the English courses you had at university?</label>
+                    <p class="note" data-en="Was there any IT-related English? What did you practise: vocabulary, reading, speaking, writing?" data-fr="Y avait-il de l’anglais lié à l’informatique ? Qu’avez-vous pratiqué : vocabulaire, lecture, oral, écriture ?">Was there any IT-related English? What did you practise: vocabulary, reading, speaking, writing?</p>
+                    <textarea name="open_university_english" id="open-uni" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+                    <label for="open-self-taught" data-en="What did you have to learn by yourself after university? How?" data-fr="Qu’avez-vous dû apprendre seul(e) après l’université ? Comment ?">What did you have to learn by yourself after university? How?</label>
+                    <textarea name="open_self_taught" id="open-self-taught" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+                    <label for="open-advice" data-en="What advice would you give to IT students about English?" data-fr="Quel conseil donneriez-vous aux étudiants en informatique à propos de l’anglais ?">What advice would you give to IT students about English?</label>
+                    <textarea name="open_advice_students" id="open-advice" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+                </div>
+
+                <label for="open-module" data-en="If you could add one thing to the English course for IT students, what would it be?" data-fr="Si vous pouviez ajouter une chose au cours d’anglais pour les étudiants en informatique, ce serait quoi ?">If you could add one thing to the English course for IT students, what would it be?</label>
+                <textarea name="open_missing_module" id="open-module" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+                <label for="open-other" data-en="Is there anything important about English in IT that we did not ask?" data-fr="Y a-t-il quelque chose d’important sur l’anglais en informatique que nous n’avons pas demandé ?">Is there anything important about English in IT that we did not ask?</label>
+                <textarea name="open_anything_else" id="open-other" rows="3" data-en="Your answer here (optional)..." data-fr="Votre réponse ici (facultatif)..." placeholder="Your answer here (optional)..."></textarea>
+
+            </fieldset>
+
             <!-- CONSENTEMENT -->
             <fieldset>
                 <label class="option"><input type="checkbox" name="consent" value="Agreed" required> <span data-en="I agree to take part voluntarily. I understand that my answers are anonymous and are sent through the Web3Forms service to the researcher for academic use only." data-fr="J’accepte de participer volontairement. Je comprends que mes réponses sont anonymes et transmises via le service Web3Forms au chercheur, à des fins académiques uniquement.">I agree to take part voluntarily. I understand that my answers are anonymous and are sent through the Web3Forms service to the researcher for academic use only.</span></label>
@@ -255,6 +317,13 @@
             <button type="submit" id="submit-btn" data-en="Submit My Answers" data-fr="Soumettre mes réponses">Submit My Answers</button>
             <p id="form-message" class="form-message" role="alert"></p>
         </form>
+
+        <!-- DÉJÀ RÉPONDU (évite les doublons depuis le même navigateur) -->
+        <section id="already-submitted" style="display: none;">
+            <h2 data-en="You have already answered" data-fr="Vous avez déjà répondu">You have already answered</h2>
+            <p data-en="Thank you, we already received your answers from this device." data-fr="Merci, nous avons déjà reçu vos réponses depuis cet appareil.">Thank you, we already received your answers from this device.</p>
+            <button type="button" id="another-person-btn" data-en="Someone else is using this device" data-fr="Une autre personne utilise cet appareil">Someone else is using this device</button>
+        </section>
 
         <!-- MESSAGE DE REMERCIEMENT (affiché après l'envoi) -->
         <section id="thank-you" style="display: none;">

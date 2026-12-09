@@ -13,6 +13,7 @@ const MESSAGES = {
 };
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const SUBMITTED_KEY = 'needs_form_submitted';
 
 // Retourne la langue active
 function currentLang() {
@@ -59,17 +60,34 @@ function toggleOtherStatus() {
     }
 }
 
+// Fonction pour afficher/masquer le champ "Autre" de l'établissement
+function toggleOtherInstitution() {
+    const select = document.getElementById('institution');
+    const container = document.getElementById('other-institution-container');
+    const input = document.getElementById('other-institution-input');
+
+    if (select.disabled || select.value !== 'Other') {
+        container.style.display = 'none';
+        input.required = false;
+        input.disabled = true;
+        input.value = '';
+    } else {
+        container.style.display = 'block';
+        input.required = true;
+        input.disabled = false;
+    }
+}
+
 // Fonction pour afficher les questions adaptées au statut (professionnel / étudiant)
 function toggleStatusBlocks() {
     const status = document.getElementById('status-select').value;
 
     document.querySelectorAll('[data-show-for]').forEach(block => {
         const target = block.getAttribute('data-show-for');
-        const visible = status !== '' && (
-            status === 'Other' ||
-            (target === 'pro' && status === 'IT Professional') ||
-            (target === 'student' && status === 'Computer Science Student')
-        );
+        // "Other" (freelance, enseignant...) voit les questions professionnelles
+        const visible =
+            (target === 'pro' && (status === 'IT Professional' || status === 'Other')) ||
+            (target === 'student' && status === 'Computer Science Student');
 
         block.style.display = visible ? 'block' : 'none';
         // Un champ désactivé n'est ni obligatoire ni envoyé
@@ -77,6 +95,7 @@ function toggleStatusBlocks() {
             field.disabled = !visible;
         });
     });
+    toggleOtherInstitution();
 }
 
 // Vérifie que chaque groupe de cases à cocher obligatoire a au moins un choix
@@ -136,10 +155,25 @@ document.addEventListener('DOMContentLoaded', () => {
             toggleStatusBlocks();
         });
     }
+    document.getElementById('institution').addEventListener('change', toggleOtherInstitution);
     toggleStatusBlocks();
 
     // 3. Envoi du formulaire
     const form = document.getElementById('survey-form');
+
+    // Doublons : si ce navigateur a déjà envoyé une réponse, on affiche un message
+    // (limite : ne détecte pas un autre navigateur ou la navigation privée)
+    let alreadySent = false;
+    try { alreadySent = localStorage.getItem(SUBMITTED_KEY) === '1'; } catch (e) {}
+    if (alreadySent) {
+        form.style.display = 'none';
+        document.getElementById('already-submitted').style.display = 'block';
+    }
+    document.getElementById('another-person-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(SUBMITTED_KEY); } catch (e) {}
+        document.getElementById('already-submitted').style.display = 'none';
+        form.style.display = 'block';
+    });
     const submitBtn = document.getElementById('submit-btn');
     const message = document.getElementById('form-message');
 
@@ -154,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.disabled = true;
         try {
             await sendToWeb3Forms(collectData(form));
+            try { localStorage.setItem(SUBMITTED_KEY, '1'); } catch (e) {}
             form.style.display = 'none';
             document.getElementById('thank-you').style.display = 'block';
             window.scrollTo(0, 0);

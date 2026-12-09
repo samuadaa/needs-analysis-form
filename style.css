@@ -216,12 +216,14 @@ table.grid input[type="radio"] {
     color: #c0392b;
 }
 
-#thank-you h2 {
+#thank-you h2,
+#already-submitted h2 {
     color: var(--primary-color);
     margin-bottom: 10px;
 }
 
-#thank-you button {
+#thank-you button,
+#already-submitted button {
     padding: 10px 20px;
     background-color: var(--secondary-color);
     color: white;
