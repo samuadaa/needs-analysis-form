@@ -1,17 +1,13 @@
+// Fonction pour traduire la page
 function changeLanguage(lang) {
-    // Change la langue de la page HTML (utile pour l'accessibilité)
     document.documentElement.lang = lang;
-
-    // Traduire tous les éléments de texte (h1, p, label, legend, button, option)
     const elements = document.querySelectorAll('[data-en]');
     
     elements.forEach(element => {
         if (lang === 'fr') {
-            // Si c'est un input ou textarea, on change le placeholder
             if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                 element.placeholder = element.getAttribute('data-fr');
             } else {
-                // Sinon on change le texte intérieur
                 element.textContent = element.getAttribute('data-fr');
             }
         } else {
@@ -24,7 +20,31 @@ function changeLanguage(lang) {
     });
 }
 
-// Au chargement de la page, on s'assure que l'anglais est par défaut
+// Fonction pour afficher/masquer le champ "Autre"
+function toggleOtherStatus() {
+    const statusSelect = document.getElementById('status-select');
+    const otherContainer = document.getElementById('other-status-container');
+    const otherInput = document.getElementById('other-status-input');
+
+    // Si l'utilisateur choisit l'option "Other"
+    if (statusSelect.value === 'Other') {
+        otherContainer.style.display = 'block';
+        otherInput.required = true; // Rend le champ obligatoire
+    } else {
+        otherContainer.style.display = 'none';
+        otherInput.required = false;
+        otherInput.value = ''; // Vide le champ si on change d'avis
+    }
+}
+
+// Au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Langue par défaut (Anglais)
     changeLanguage('en');
+    
+    // 2. Écouteur d'événement sur le select du profil
+    const statusSelect = document.getElementById('status-select');
+    if (statusSelect) {
+        statusSelect.addEventListener('change', toggleOtherStatus);
+    }
 });
