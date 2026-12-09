@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Needs Analysis - IT Survey</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/webp" href="uac-logo.webp">
 </head>
 <body>
 
@@ -24,9 +23,8 @@
             </p>
         </header>
 
-        <!-- Le formulaire commence ici -->
         <form action="https://api.web3forms.com/submit" method="POST">
-            <!-- REMPLACEZ PAR VOTRE VRAIE CLÉ WEB3FORMS -->
+            <!-- REMPLACEZ PAR VOTRE CLÉ WEB3FORMS -->
             <input type="hidden" name="access_key" value="42890dbf-6d46-448b-bb56-d6d92881874b">
             <input type="hidden" name="subject" value="Nouvelle réponse - Mémoire Anglais IT">
 
@@ -35,11 +33,18 @@
                 <legend data-en="1. Profile" data-fr="1. Profil">1. Profile</legend>
                 
                 <label data-en="Are you a:" data-fr="Êtes-vous un :">Are you a:</label>
-                <select name="status" required>
+                <select name="status" id="status-select" required onchange="toggleOtherStatus()">
                     <option value="" data-en="-- Select --" data-fr="-- Sélectionnez --">-- Select --</option>
-                    <option value="Professional" data-en="IT Professional" data-fr="Professionnel IT">IT Professional</option>
-                    <option value="Student" data-en="Computer Science Student" data-fr="Étudiant en Informatique">Computer Science Student</option>
+                    <option value="IT Professional" data-en="IT Professional" data-fr="Professionnel IT">IT Professional</option>
+                    <option value="Computer Science Student" data-en="Computer Science Student" data-fr="Étudiant en Informatique">Computer Science Student</option>
+                    <option value="Other" data-en="Other (Please specify)" data-fr="Autre (Veuillez préciser)">Other</option>
                 </select>
+
+                <!-- Champ caché qui apparaît si "Autre" est sélectionné -->
+                <div id="other-status-container" style="display: none;">
+                    <label data-en="Please specify your status/job:" data-fr="Veuillez préciser votre statut/métier :">Please specify your status/job:</label>
+                    <input type="text" name="other_status_details" id="other-status-input" data-en="Ex: Freelance, Network Tech..." data-fr="Ex: Freelance, Technicien Réseau..." placeholder="Ex: Freelance, Network Tech...">
+                </div>
 
                 <label data-en="What is your current or target job title?" data-fr="Quel est votre poste actuel ou visé ?">What is your current or target job title?</label>
                 <input type="text" name="job_title" data-en="Ex: Developer, Network Admin..." data-fr="Ex: Développeur, Admin Réseau..." placeholder="Ex: Developer, Network Admin..." required>
@@ -99,7 +104,7 @@
                 </select>
             </fieldset>
 
-            <!-- NOUVELLE SECTION 4 : SOURCE D'APPRENTISSAGE -->
+            <!-- SECTION 4 : SOURCE D'APPRENTISSAGE -->
             <fieldset>
                 <legend data-en="4. Learning Sources" data-fr="4. Sources d'Apprentissage">4. Learning Sources</legend>
                 
@@ -113,7 +118,7 @@
                 </select>
             </fieldset>
 
-            <!-- NOUVELLE SECTION 5 : LE GAP -->
+            <!-- SECTION 5 : LE GAP -->
             <fieldset>
                 <legend data-en="5. The Gap (Academic vs Workplace)" data-fr="5. Le Décalage (Université vs Travail)">5. The Gap</legend>
 
@@ -138,7 +143,7 @@
                 <label><input type="checkbox" name="missing[]" value="Interview prep" data-en="Job interview preparation" data-fr="La préparation aux entretiens d'embauche"> Job interview preparation</label>
             </fieldset>
 
-            <!-- NOUVELLE SECTION 6 : DIMENSION INTERNATIONALE & VERBATIM -->
+            <!-- SECTION 6 : DIMENSION INTERNATIONALE & VERBATIM -->
             <fieldset>
                 <legend data-en="6. International Dimension & Experience" data-fr="6. Dimension Internationale & Expérience">6. International Dimension & Experience</legend>
                 
@@ -149,11 +154,9 @@
                     <option value="No, only local" data-en="No, only local work" data-fr="Non, uniquement en local">No, only local work</option>
                 </select>
 
-                <!-- QUESTION CHOC POUR LES PROFESSIONNELS -->
                 <label data-en="Can you describe a specific situation where your level of English was an obstacle at work? (e.g., a failed Zoom meeting, a misunderstood email, a client issue...)" data-fr="Pouvez-vous décrire une situation précise où votre niveau d'anglais a été un obstacle au travail (ex: une réunion Zoom ratée, un mail mal interprété, un problème client...) ?">Can you describe a specific situation where your English was an obstacle at work?</label>
                 <textarea name="choc_experience_pro" rows="3" data-en="Your answer here (if you are a student, leave blank)..." data-fr="Votre réponse ici (si vous êtes étudiant, laissez vide)..." placeholder="Your answer here (if you are a student, leave blank)..."></textarea>
 
-                <!-- QUESTION CHOC POUR LES ÉTUDIANTS -->
                 <label data-en="What is your biggest fear regarding the use of English in your first IT job?" data-fr="Quelle est votre plus grande peur concernant l'utilisation de l'anglais lors de votre premier emploi en IT ?">What is your biggest fear regarding English in your first IT job?</label>
                 <textarea name="choc_fear_student" rows="3" data-en="Your answer here (if you are a professional, leave blank)..." data-fr="Votre réponse ici (si vous êtes un professionnel, laissez vide)..." placeholder="Your answer here (if you are a professional, leave blank)..."></textarea>
 
@@ -169,7 +172,7 @@
         </form>
         
         <footer>
-            <p>&copy; 2026 Samuel Pedros Marcos - FLASH Adjarra (UAC)</p>
+            <p>&copy; 2026 Samuel Pedros Marcos - UATM GASA-Formation</p>
         </footer>
     </div>
 
